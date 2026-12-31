@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker & Compose | DevOps Portfolio</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="architecture.html" class="sidebar-link active">
+            Docker & Docker Compose
+    </a>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../infrastructure.html">Infrastructure</a>
+        <a href="../resume.html">Resume</a>
+    </nav>
+</header>
+
+<div class="docs-layout">
+
+    <aside class="docs-sidebar">
+        <h3>Infrastructure</h3>
+        <a href="../infrastructure.html" class="sidebar-link">Overview</a>
+        <a href="architecture.html" class="sidebar-link">System Architecture</a>
+        <a href="security.html" class="sidebar-link">Security Hardening</a>
+        <a href="ansible.html" class="sidebar-link">Ansible Automation</a>
+        <a href="docker.html" class="sidebar-link active">Docker & Compose</a>
+        <a href="nginx.html" class="sidebar-link">Nginx Configuration</a>
+        <a href="ssl.html" class="sidebar-link">SSL / TLS</a>
+        <a href="deployment.html" class="sidebar-link">Deployment</a>
+        <a href="monitoring.html" class="sidebar-link">Monitoring & Logs</a>
+    </aside>
+
+    <main class="docs-main">
+
+        <div class="breadcrumb">INFRASTRUCTURE / CONTAINERS</div>
+
+        <h1>Docker & Docker Compose</h1>
+
+        <p class="docs-intro">
+            Docker is used to package applications and their
+            dependencies into isolated containers. Docker Compose
+            simplifies the management of multi-container applications.
+        </p>
+
+        <section class="docs-section">
+            <h2>1. Docker Architecture</h2>
+
+            <div class="architecture-flow">
+                <div class="architecture-node">
+                    <strong>Docker CLI</strong>
+                    <span>Command Line Interface</span>
+                </div>
+                <div class="flow-arrow">↓</div>
+                <div class="architecture-node">
+                    <strong>Docker Engine</strong>
+                    <span>Container Runtime</span>
+                </div>
+                <div class="flow-arrow">↓</div>
+                <div class="architecture-node">
+                    <strong>Containers</strong>
+                    <span>Application Services</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="docs-section">
+            <h2>2. Docker Installation</h2>
+
+            <p>
+                Docker Engine and Docker Compose plugin were installed
+                on the Rocky Linux VPS using an Ansible playbook.
+            </p>
+
+            <pre><code>docker --version
+docker compose version</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>3. Docker Service Management</h2>
+
+            <pre><code># Start Docker
+sudo systemctl start docker
+
+# Enable Docker at boot
+sudo systemctl enable docker
+
+# Check service status
+sudo systemctl status docker</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>4. Container Management</h2>
+
+            <pre><code># List running containers
+docker ps
+
+# List all containers
+docker ps -a
+
+# Download an image
+docker pull nginx:latest
+
+# List local images
+docker images
+
+# View container logs
+docker logs CONTAINER_NAME
+
+# Stop a container
+docker stop CONTAINER_NAME
+
+# Remove a container
+docker rm CONTAINER_NAME</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>5. Docker Compose</h2>
+
+            <p>
+                Docker Compose defines application services,
+                networks and volumes in a YAML configuration file.
+            </p>
+
+            <pre><code>docker-compose.yml</code></pre>
+
+            <pre><code># Start services
+docker compose up -d
+
+# View services
+docker compose ps
+
+# View logs
+docker compose logs -f
+
+# Stop services
+docker compose down</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>6. Application Containerization</h2>
+
+            <p>
+                The portfolio application is planned to run inside
+                a Docker container. The Dockerfile defines the image
+                build process, while Compose manages the runtime.
+            </p>
+
+            <pre><code>Dockerfile
+docker-compose.yml
+app/</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>7. Docker Security</h2>
+
+            <ul>
+                <li>Use trusted and maintained base images.</li>
+                <li>Avoid running applications as root inside containers.</li>
+                <li>Do not store secrets directly in images.</li>
+                <li>Review exposed container ports.</li>
+                <li>Remember that docker group membership grants highly privileged access.</li>
+            </ul>
+        </section>
+
+        <section class="docs-section">
+            <h2>8. Future Improvements</h2>
+
+            <ul>
+                <li>Build a production-ready Dockerfile.</li>
+                <li>Configure Docker Compose services.</li>
+                <li>Add application health checks.</li>
+                <li>Configure persistent volumes where required.</li>
+                <li>Automate deployment using Ansible.</li>
+            </ul>
+        </section>
+
+    </main>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

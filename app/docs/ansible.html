@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ansible Automation | DevOps Portfolio</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="architecture.html" class="sidebar-link active">
+            Ansible Automation
+    </a>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../infrastructure.html">Infrastructure</a>
+        <a href="../resume.html">Resume</a>
+    </nav>
+</header>
+
+<div class="docs-layout">
+
+    <aside class="docs-sidebar">
+        <h3>Infrastructure</h3>
+        <a href="../infrastructure.html" class="sidebar-link">Overview</a>
+        <a href="architecture.html" class="sidebar-link">System Architecture</a>
+        <a href="security.html" class="sidebar-link">Security Hardening</a>
+        <a href="ansible.html" class="sidebar-link active">Ansible Automation</a>
+        <a href="docker.html" class="sidebar-link">Docker & Compose</a>
+        <a href="nginx.html" class="sidebar-link">Nginx Configuration</a>
+        <a href="ssl.html" class="sidebar-link">SSL / TLS</a>
+        <a href="deployment.html" class="sidebar-link">Deployment</a>
+        <a href="monitoring.html" class="sidebar-link">Monitoring & Logs</a>
+    </aside>
+
+    <main class="docs-main">
+
+        <div class="breadcrumb">INFRASTRUCTURE / AUTOMATION</div>
+
+        <h1>Ansible Automation</h1>
+
+        <p class="docs-intro">
+            Ansible is used to automate server configuration,
+            software installation and infrastructure management.
+            My MacBook acts as the control node and the Hetzner VPS
+            is the managed host.
+        </p>
+
+        <section class="docs-section">
+            <h2>1. Ansible Architecture</h2>
+
+            <div class="architecture-flow">
+                <div class="architecture-node">
+                    <strong>MacBook</strong>
+                    <span>Ansible Control Node</span>
+                </div>
+
+                <div class="flow-arrow">↓ SSH</div>
+
+                <div class="architecture-node">
+                    <strong>Hetzner VPS</strong>
+                    <span>Rocky Linux 10 / Managed Host</span>
+                </div>
+
+                <div class="flow-arrow">↓</div>
+
+                <div class="architecture-node">
+                    <strong>Automated Configuration</strong>
+                    <span>Packages, Services and Docker</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="docs-section">
+            <h2>2. Project Structure</h2>
+
+            <p>
+                The Ansible configuration and playbooks are organized
+                into separate directories.
+            </p>
+
+            <pre><code>website-infrastructure/
+├── ansible.cfg
+├── inventory/
+│   └── hosts
+└── playbooks/
+    └── docker.yml</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>3. Ansible Configuration</h2>
+
+            <p>
+                The ansible.cfg file defines the default inventory,
+                SSH host key verification and remote user.
+            </p>
+
+            <pre><code>[defaults]
+inventory = inventory/hosts
+host_key_checking = True
+remote_user = deploy</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>4. Inventory Configuration</h2>
+
+            <p>
+                The inventory file identifies the remote server
+                and defines its connection settings.
+            </p>
+
+            <pre><code>[webservers]
+DevopsMe ansible_host=91.107.248.245 ansible_user=deploy
+
+[webservers:vars]
+ansible_python_interpreter=/usr/bin/python3</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>5. Connectivity Testing</h2>
+
+            <p>
+                Before running playbooks, Ansible connectivity
+                is verified using the ping module.
+            </p>
+
+            <pre><code>ansible webservers -m ping</code></pre>
+
+            <p>Expected result:</p>
+
+            <pre><code>DevopsMe | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>6. Privilege Escalation</h2>
+
+            <p>
+                Ansible connects as deploy. When administrative
+                privileges are required, become is used to execute
+                tasks with root permissions.
+            </p>
+
+            <pre><code>ansible webservers -b -m command -a "whoami"</code></pre>
+
+            <p>Expected output:</p>
+
+            <pre><code>root</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>7. Docker Installation Playbook</h2>
+
+            <p>
+                A dedicated playbook installs Docker Engine,
+                Docker CLI, containerd and Docker Compose plugin.
+                It also ensures that Docker is enabled and running.
+            </p>
+
+            <pre><code>ansible-playbook playbooks/docker.yml</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>8. Useful Ansible Commands</h2>
+
+            <pre><code># Test connectivity
+ansible webservers -m ping
+
+# Check remote user
+ansible webservers -m command -a "whoami"
+
+# Run command with root privileges
+ansible webservers -b -m command -a "whoami"
+
+# Execute a playbook
+ansible-playbook playbooks/docker.yml
+
+# Check inventory
+ansible-inventory --list</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>9. Future Improvements</h2>
+
+            <ul>
+                <li>Organize playbooks using Ansible Roles.</li>
+                <li>Separate variables from playbooks.</li>
+                <li>Use Ansible Vault for sensitive information.</li>
+                <li>Automate Nginx configuration.</li>
+                <li>Automate application deployment.</li>
+            </ul>
+        </section>
+
+    </main>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deployment Guide | Infrastructure Docs</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="architecture.html" class="sidebar-link active">
+            Deployment Guide
+    </a>
+
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../infrastructure.html">Infrastructure</a>
+        <a href="../resume.html">Resume</a>
+        <a href="../contact.html">Contact</a>
+    </nav>
+
+    <button id="theme-toggle">Theme</button>
+</header>
+
+<div class="docs-layout">
+
+    <aside class="docs-sidebar">
+        <h3>Infrastructure</h3>
+
+        <a href="../infrastructure.html" class="sidebar-link">Overview</a>
+        <a href="architecture.html" class="sidebar-link">System Architecture</a>
+        <a href="security.html" class="sidebar-link">Security Hardening</a>
+        <a href="ansible.html" class="sidebar-link">Ansible Automation</a>
+        <a href="docker.html" class="sidebar-link">Docker & Compose</a>
+        <a href="nginx.html" class="sidebar-link">Nginx Configuration</a>
+        <a href="ssl.html" class="sidebar-link">SSL / TLS</a>
+        <a href="deployment.html" class="sidebar-link active">Deployment Guide</a>
+        <a href="monitoring.html" class="sidebar-link">Monitoring & Logs</a>
+    </aside>
+
+    <main class="docs-main">
+
+        <div class="breadcrumb">Infrastructure / Deployment</div>
+
+        <h1>Deployment Guide</h1>
+
+        <p class="docs-intro">
+            This document describes the planned deployment workflow
+            for delivering website updates to the Hetzner VPS.
+        </p>
+
+        <section class="docs-section">
+            <h2>1. Deployment Architecture</h2>
+
+            <div class="architecture-flow">
+                <div class="architecture-node">
+                    <strong>MacBook</strong>
+                    <span>Development</span>
+                </div>
+
+                <div class="flow-arrow">↓</div>
+
+                <div class="architecture-node">
+                    <strong>GitHub</strong>
+                    <span>Source Code Repository</span>
+                </div>
+
+                <div class="flow-arrow">↓</div>
+
+                <div class="architecture-node">
+                    <strong>Ansible</strong>
+                    <span>Server Automation</span>
+                </div>
+
+                <div class="flow-arrow">↓</div>
+
+                <div class="architecture-node">
+                    <strong>Hetzner VPS</strong>
+                    <span>Docker Deployment</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="docs-section">
+            <h2>2. Development Workflow</h2>
+
+            <ol>
+                <li>Make changes to website files on the MacBook.</li>
+                <li>Test the website locally.</li>
+                <li>Commit the changes using Git.</li>
+                <li>Push the changes to GitHub.</li>
+                <li>Deploy the updated application to the VPS.</li>
+                <li>Verify the application and service status.</li>
+            </ol>
+        </section>
+
+        <section class="docs-section">
+            <h2>3. Git Commands</h2>
+
+            <p>Basic commands used to manage the project repository:</p>
+
+            <pre><code># Check repository status
+git status
+
+# Add project changes
+git add .
+
+# Create a commit
+git commit -m "Update website"
+
+# Push changes to GitHub
+git push origin main</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>4. Docker Deployment</h2>
+
+            <p>
+                Docker Compose will be responsible for building and running
+                the website container on the VPS.
+            </p>
+
+            <pre><code># Build the image
+docker compose build
+
+# Start the application
+docker compose up -d
+
+# Check running containers
+docker compose ps
+
+# View application logs
+docker compose logs -f</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>5. Ansible Automation</h2>
+
+            <p>
+                Ansible will automate server configuration and deployment
+                tasks through the configured inventory and playbooks.
+            </p>
+
+            <pre><code># Test connectivity
+ansible webservers -m ping
+
+# Run the Docker playbook
+ansible-playbook playbooks/docker.yml
+
+# Run a playbook with privilege escalation
+ansible-playbook playbooks/docker.yml --become</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>6. Future CI/CD Pipeline</h2>
+
+            <p>
+                GitHub Actions will be introduced to automate the deployment
+                process whenever approved changes are pushed to the main branch.
+            </p>
+
+            <ul>
+                <li>Checkout the source code.</li>
+                <li>Validate project files.</li>
+                <li>Build the Docker image.</li>
+                <li>Connect securely to the VPS.</li>
+                <li>Deploy the updated application.</li>
+                <li>Verify deployment health.</li>
+            </ul>
+        </section>
+
+        <section class="docs-section">
+            <h2>7. Deployment Verification</h2>
+
+            <pre><code># Check Docker containers
+docker ps
+
+# Check Docker service
+sudo systemctl status docker
+
+# Check application logs
+docker compose logs --tail=100
+
+# Check HTTP response
+curl -I http://localhost</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>8. Current Status</h2>
+
+            <ul>
+                <li>VPS access through SSH: Configured</li>
+                <li>Deploy user: Created</li>
+                <li>Ansible connectivity: Verified</li>
+                <li>Docker installation: Completed</li>
+                <li>Website deployment: In progress</li>
+                <li>GitHub Actions: Planned</li>
+            </ul>
+        </section>
+
+    </main>
+</div>
+
+<script src="../js/main.js"></script>
+<script src="../js/docs.js"></script>
+
+</body>
+</html>

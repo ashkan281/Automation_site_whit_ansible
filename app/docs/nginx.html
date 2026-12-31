@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nginx Configuration | DevOps Portfolio</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="architecture.html" class="sidebar-link active">
+            Nginx Configuration
+    </a>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../infrastructure.html">Infrastructure</a>
+        <a href="../resume.html">Resume</a>
+    </nav>
+</header>
+
+<div class="docs-layout">
+
+    <aside class="docs-sidebar">
+        <h3>Infrastructure</h3>
+        <a href="../infrastructure.html" class="sidebar-link">Overview</a>
+        <a href="architecture.html" class="sidebar-link">System Architecture</a>
+        <a href="security.html" class="sidebar-link">Security Hardening</a>
+        <a href="ansible.html" class="sidebar-link">Ansible Automation</a>
+        <a href="docker.html" class="sidebar-link">Docker & Compose</a>
+        <a href="nginx.html" class="sidebar-link active">Nginx Configuration</a>
+        <a href="ssl.html" class="sidebar-link">SSL / TLS</a>
+        <a href="deployment.html" class="sidebar-link">Deployment</a>
+        <a href="monitoring.html" class="sidebar-link">Monitoring & Logs</a>
+    </aside>
+
+    <main class="docs-main">
+
+        <div class="breadcrumb">INFRASTRUCTURE / WEB SERVER</div>
+
+        <h1>Nginx Configuration</h1>
+
+        <p class="docs-intro">
+            Nginx will act as the web server and reverse proxy
+            for the portfolio application running on the Hetzner VPS.
+        </p>
+
+        <section class="docs-section">
+            <h2>1. What is Nginx?</h2>
+            <p>
+                Nginx is a high-performance web server that can also
+                operate as a reverse proxy, load balancer and HTTP cache.
+                It will handle incoming web requests and serve the
+                portfolio website.
+            </p>
+        </section>
+
+        <section class="docs-section">
+            <h2>2. Planned Architecture</h2>
+
+            <div class="architecture-flow">
+                <div class="architecture-node">
+                    <strong>Website Visitor</strong>
+                    <span>HTTP / HTTPS Request</span>
+                </div>
+
+                <div class="flow-arrow">↓</div>
+
+                <div class="architecture-node">
+                    <strong>Nginx</strong>
+                    <span>Web Server / Reverse Proxy</span>
+                </div>
+
+                <div class="flow-arrow">↓</div>
+
+                <div class="architecture-node">
+                    <strong>Docker Container</strong>
+                    <span>Portfolio Application</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="docs-section">
+            <h2>3. Installation</h2>
+            <p>
+                Nginx will be installed on Rocky Linux using DNF.
+                The installation will later be automated with Ansible.
+            </p>
+
+            <pre><code>sudo dnf install nginx -y
+
+sudo systemctl enable --now nginx
+
+sudo systemctl status nginx</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>4. Configuration Files</h2>
+
+            <p>
+                Nginx configuration is stored in the following
+                locations on Rocky Linux.
+            </p>
+
+            <pre><code>/etc/nginx/
+├── nginx.conf
+├── conf.d/
+│   └── portfolio.conf
+└── default.d/</code></pre>
+
+            <p>
+                The main configuration file controls global settings.
+                Virtual host configurations can be maintained separately
+                inside conf.d.
+            </p>
+        </section>
+
+        <section class="docs-section">
+            <h2>5. Reverse Proxy Configuration</h2>
+
+            <p>
+                The following is an example configuration for forwarding
+                incoming requests to an application listening on port 8080.
+                This is an example, not the current deployed configuration.
+            </p>
+
+            <pre><code>server {
+    listen 80;
+    server_name example.com www.example.com;
+
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>6. Configuration Validation</h2>
+
+            <pre><code># Validate configuration
+sudo nginx -t
+
+# Reload Nginx
+sudo systemctl reload nginx
+
+# Check service status
+sudo systemctl status nginx</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>7. Firewall Requirements</h2>
+
+            <p>
+                HTTP and HTTPS traffic must be allowed through
+                the server firewall.
+            </p>
+
+            <pre><code>sudo firewall-cmd --permanent --add-service=http
+sudo firewall-cmd --permanent --add-service=https
+sudo firewall-cmd --reload</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>8. Future Improvements</h2>
+
+            <ul>
+                <li>Install Nginx using Ansible.</li>
+                <li>Configure a production virtual host.</li>
+                <li>Connect Nginx to the Docker application.</li>
+                <li>Configure domain name and DNS records.</li>
+                <li>Enable HTTPS with Let's Encrypt.</li>
+                <li>Configure access and error logs.</li>
+            </ul>
+        </section>
+
+    </main>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infrastructure | Ashkan.dev</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/docs.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo"><span>&lt;/&gt;</span> ASHKAN.DEV</a>
+
+    <nav>
+        <a href="index.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="infrastructure.html" class="active">Infrastructure</a>
+        <a href="resume.html">Resume</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <button id="theme-toggle" aria-label="Toggle theme">☾</button>
+</header>
+
+<div class="docs-layout">
+
+    <aside class="docs-sidebar">
+        <h3>DOCUMENTATION</h3>
+
+        <a href="#overview" class="sidebar-link active">Overview</a>
+
+        <p class="sidebar-heading">INFRASTRUCTURE</p>
+        <a href="docs/architecture.html" class="sidebar-link">System Architecture</a>
+        <a href="docs/security.html" class="sidebar-link">Security Hardening</a>
+
+        <p class="sidebar-heading">AUTOMATION</p>
+        <a href="docs/ansible.html" class="sidebar-link">Ansible Automation</a>
+
+        <p class="sidebar-heading">CONTAINERS</p>
+        <a href="docs/docker.html" class="sidebar-link">Docker & Compose</a>
+
+        <p class="sidebar-heading">WEB SERVER</p>
+        <a href="docs/nginx.html" class="sidebar-link">Nginx Configuration</a>
+        <a href="docs/ssl.html" class="sidebar-link">SSL / TLS</a>
+
+        <p class="sidebar-heading">OPERATIONS</p>
+        <a href="docs/deployment.html" class="sidebar-link">Deployment Guide</a>
+        <a href="docs/monitoring.html" class="sidebar-link">Monitoring & Logs</a>
+    </aside>
+
+    <main class="docs-main" id="overview">
+
+        <div class="breadcrumb">Documentation / Overview</div>
+
+        <span class="badge">TECHNICAL DOCUMENTATION</span>
+
+        <h1>Infrastructure Documentation</h1>
+
+        <p class="docs-intro">
+            Complete technical documentation of my personal DevOps
+            infrastructure, automation workflows and deployment architecture.
+        </p>
+
+        <section class="docs-section">
+            <h2>System Overview</h2>
+
+            <p>
+                This infrastructure is hosted on a Hetzner VPS and managed
+                remotely using Ansible from a local MacBook.
+                Applications run inside Docker containers and Nginx
+                handles incoming web traffic.
+            </p>
+        </section>
+
+        <section class="docs-section">
+            <h2>Infrastructure Architecture</h2>
+
+            <div class="architecture-flow">
+                <div class="architecture-node">
+                    <strong>MacBook</strong>
+                    <span>Ansible Control Node</span>
+                </div>
+
+                <div class="flow-arrow">↓ SSH</div>
+
+                <div class="architecture-node">
+                    <strong>Hetzner VPS</strong>
+                    <span>Rocky Linux</span>
+                </div>
+
+                <div class="flow-arrow">↓</div>
+
+                <div class="architecture-node">
+                    <strong>Docker</strong>
+                    <span>Application Container</span>
+                </div>
+
+                <div class="flow-arrow">↓</div>
+
+                <div class="architecture-node">
+                    <strong>Nginx</strong>
+                    <span>Reverse Proxy · HTTPS</span>
+                </div>
+
+                <div class="flow-arrow">↓</div>
+
+                <div class="architecture-node final-node">
+                    <strong>Portfolio Website</strong>
+                    <span>Public Access</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="docs-section">
+            <h2>Technology Stack</h2>
+
+            <div class="technology-grid">
+                <div class="technology-card">
+                    <strong>Linux</strong>
+                    <span>Rocky Linux 10.3</span>
+                </div>
+
+                <div class="technology-card">
+                    <strong>Ansible</strong>
+                    <span>Infrastructure Automation</span>
+                </div>
+
+                <div class="technology-card">
+                    <strong>Docker</strong>
+                    <span>Containerization</span>
+                </div>
+
+                <div class="technology-card">
+                    <strong>Nginx</strong>
+                    <span>Web Server</span>
+                </div>
+
+                <div class="technology-card">
+                    <strong>Let's Encrypt</strong>
+                    <span>SSL / TLS</span>
+                </div>
+
+                <div class="technology-card">
+                    <strong>GitHub Actions</strong>
+                    <span>CI/CD Pipeline</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="docs-section">
+            <h2>Documentation Modules</h2>
+
+            <div class="module-grid">
+                <a href="docs/architecture.html">System Architecture →</a>
+                <a href="docs/ansible.html">Ansible Automation →</a>
+                <a href="docs/docker.html">Docker & Compose →</a>
+                <a href="docs/nginx.html">Nginx Configuration →</a>
+                <a href="docs/ssl.html">SSL / TLS →</a>
+                <a href="docs/security.html">Security Hardening →</a>
+                <a href="docs/deployment.html">Deployment Guide →</a>
+                <a href="docs/monitoring.html">Monitoring & Logs →</a>
+            </div>
+        </section>
+
+        <footer class="docs-footer">
+            <p>© 2026 Ashkan Pourbabaki | Technical Documentation</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/docs.js"></script>
+</body>
+</html>

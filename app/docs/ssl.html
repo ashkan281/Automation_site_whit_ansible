@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSL / TLS | Infrastructure Docs</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="architecture.html" class="sidebar-link active">
+            SSL / TLS Configuration
+    </a>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../infrastructure.html">Infrastructure</a>
+        <a href="../resume.html">Resume</a>
+        <a href="../contact.html">Contact</a>
+    </nav>
+
+    <button id="theme-toggle">Theme</button>
+</header>
+
+<div class="docs-layout">
+
+    <aside class="docs-sidebar">
+        <h3>Infrastructure</h3>
+
+        <a href="../infrastructure.html" class="sidebar-link">Overview</a>
+        <a href="architecture.html" class="sidebar-link">System Architecture</a>
+        <a href="security.html" class="sidebar-link">Security Hardening</a>
+        <a href="ansible.html" class="sidebar-link">Ansible Automation</a>
+        <a href="docker.html" class="sidebar-link">Docker & Compose</a>
+        <a href="nginx.html" class="sidebar-link">Nginx Configuration</a>
+        <a href="ssl.html" class="sidebar-link active">SSL / TLS</a>
+        <a href="deployment.html" class="sidebar-link">Deployment Guide</a>
+        <a href="monitoring.html" class="sidebar-link">Monitoring & Logs</a>
+    </aside>
+
+    <main class="docs-main">
+
+        <div class="breadcrumb">Infrastructure / SSL & TLS</div>
+
+        <h1>SSL / TLS Configuration</h1>
+
+        <p class="docs-intro">
+            This section documents how HTTPS and TLS certificates
+            will secure communication between visitors and the website.
+        </p>
+
+        <section class="docs-section">
+            <h2>1. What is SSL / TLS?</h2>
+
+            <p>
+                TLS (Transport Layer Security) encrypts communication
+                between a browser and a web server.
+                SSL is its older predecessor.
+            </p>
+
+            <ul>
+                <li>Encrypts data transmitted over the network.</li>
+                <li>Protects information from interception.</li>
+                <li>Verifies the website's identity through certificates.</li>
+                <li>Enables secure HTTPS connections.</li>
+            </ul>
+        </section>
+
+        <section class="docs-section">
+            <h2>2. Planned HTTPS Architecture</h2>
+
+            <div class="architecture-flow">
+                <div class="architecture-node">
+                    <strong>Visitor</strong>
+                    <span>Web Browser</span>
+                </div>
+
+                <div class="flow-arrow">↓</div>
+
+                <div class="architecture-node">
+                    <strong>HTTPS / TLS</strong>
+                    <span>Encrypted Connection</span>
+                </div>
+
+                <div class="flow-arrow">↓</div>
+
+                <div class="architecture-node">
+                    <strong>Nginx</strong>
+                    <span>Reverse Proxy</span>
+                </div>
+
+                <div class="flow-arrow">↓</div>
+
+                <div class="architecture-node">
+                    <strong>Docker</strong>
+                    <span>Website Container</span>
+                </div>
+            </div>
+
+            <p>
+                Nginx will handle HTTPS connections and forward
+                requests to the website container.
+            </p>
+        </section>
+
+        <section class="docs-section">
+            <h2>3. Prerequisites</h2>
+
+            <p>Before issuing a certificate, these requirements must be met:</p>
+
+            <ul>
+                <li>A registered domain name.</li>
+                <li>DNS A record pointing to the VPS public IP.</li>
+                <li>Port 80 accessible for certificate validation.</li>
+                <li>Port 443 accessible for HTTPS traffic.</li>
+                <li>Nginx installed and configured.</li>
+            </ul>
+        </section>
+
+        <section class="docs-section">
+            <h2>4. Let's Encrypt</h2>
+
+            <p>
+                Let's Encrypt is a free Certificate Authority that
+                provides trusted TLS certificates.
+            </p>
+
+            <p>
+                Certbot will be used to request and renew certificates
+                after the domain and Nginx configuration are ready.
+            </p>
+
+            <pre><code># Future certificate request example
+sudo certbot --nginx -d your-domain.com
+
+# Test automatic renewal
+sudo certbot renew --dry-run</code></pre>
+
+            <p>
+                Replace <code>your-domain.com</code> with the actual domain.
+                These commands are examples and have not been executed yet.
+            </p>
+        </section>
+
+        <section class="docs-section">
+            <h2>5. Certificate Files</h2>
+
+            <p>Certbot normally stores certificate files under:</p>
+
+            <pre><code>/etc/letsencrypt/live/your-domain.com/
+├── fullchain.pem
+└── privkey.pem</code></pre>
+
+            <ul>
+                <li><strong>fullchain.pem:</strong> Certificate chain presented to clients.</li>
+                <li><strong>privkey.pem:</strong> Private key. Must remain secret.</li>
+            </ul>
+        </section>
+
+        <section class="docs-section">
+            <h2>6. Implementation Checklist</h2>
+
+            <ul>
+                <li>Register and configure the domain.</li>
+                <li>Point DNS records to the VPS.</li>
+                <li>Configure Nginx for the domain.</li>
+                <li>Install and configure Certbot.</li>
+                <li>Enable HTTPS.</li>
+                <li>Redirect HTTP traffic to HTTPS.</li>
+                <li>Test certificate renewal.</li>
+            </ul>
+        </section>
+
+        <section class="docs-section">
+            <h2>7. Current Status</h2>
+
+            <p>
+                Docker is installed on the VPS. Nginx, domain configuration,
+                and TLS certificates are planned for the next implementation
+                stages.
+            </p>
+        </section>
+
+    </main>
+</div>
+
+<script src="../js/main.js"></script>
+<script src="../js/docs.js"></script>
+
+</body>
+</html>

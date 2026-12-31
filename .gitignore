@@ -1,0 +1,50 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# SSH private keys
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# SSL certificates and private keys
+*.crt
+*.p12
+*.pfx
+
+# Ansible sensitive files
+*.retry
+vault-password*
+secrets.yml
+credentials.yml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+
+# Node.js
+node_modules/
+
+# Build output
+dist/
+build/
+

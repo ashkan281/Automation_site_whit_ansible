@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>System Architecture | DevOps Portfolio</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="architecture.html" class="sidebar-link active">
+            System Architecture
+    </a>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../infrastructure.html">Infrastructure</a>
+        <a href="../resume.html">Resume</a>
+    </nav>
+</header>
+
+<div class="docs-layout">
+
+    <aside class="docs-sidebar">
+        <h3>Infrastructure</h3>
+        <a href="../infrastructure.html" class="sidebar-link">Overview</a>
+        <a href="architecture.html" class="sidebar-link active">System Architecture</a>
+        <a href="security.html" class="sidebar-link">Security Hardening</a>
+        <a href="ansible.html" class="sidebar-link">Ansible Automation</a>
+        <a href="docker.html" class="sidebar-link">Docker & Compose</a>
+        <a href="nginx.html" class="sidebar-link">Nginx Configuration</a>
+        <a href="ssl.html" class="sidebar-link">SSL / TLS</a>
+        <a href="deployment.html" class="sidebar-link">Deployment</a>
+        <a href="monitoring.html" class="sidebar-link">Monitoring & Logs</a>
+    </aside>
+
+
+    <main class="docs-main">
+
+        <div class="breadcrumb">INFRASTRUCTURE / ARCHITECTURE</div>
+            <h1>System Architecture</h1>
+            <p class="docs-intro">
+                This document describes the architecture of my personal
+                DevOps portfolio infrastructure and how its components
+                work together.
+            </p>
+
+        <section class="docs-section">
+            <h2>1. Infrastructure Overview</h2>
+            <p>
+                The project uses a local development environment and a
+                remote Linux server hosted on Hetzner.
+                Ansible manages server configuration and deployment tasks.
+            </p>
+        </section>
+
+        <section class="docs-section">
+            <h2>2. Architecture Flow</h2>
+
+            <div class="architecture-flow">
+                <div class="architecture-node">
+                    <h3>MacBook</h3>
+                    <p>Development & Ansible Control Node</p>
+                </div>
+
+                <div class="flow-arrow">↓</div>
+
+                <div class="architecture-node">
+                    <h3>SSH</h3>
+                    <p>Secure Remote Connection</p>
+                </div>
+
+                <div class="flow-arrow">↓</div>
+
+                <div class="architecture-node">
+                    <h3>Hetzner VPS</h3>
+                    <p>Rocky Linux 10</p>
+                </div>
+
+                <div class="flow-arrow">↓</div>
+
+                <div class="architecture-node">
+                    <h3>Docker & Nginx</h3>
+                    <p>Application Runtime & Web Server</p>
+                </div>
+
+                <div class="flow-arrow">↓</div>
+
+                <div class="architecture-node">
+                    <h3>Portfolio Website</h3>
+                    <p>Public Web Application</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="docs-section">
+            <h2>3. Infrastructure Components</h2>
+
+            <h3>Control Node</h3>
+            <p>
+                My MacBook acts as the Ansible control node.
+                It is responsible for managing the remote server.
+            </p>
+
+            <h3>Remote Server</h3>
+            <p>
+                A Hetzner VPS running Rocky Linux 10 provides the
+                environment for hosting the website.
+            </p>
+
+            <h3>Ansible</h3>
+            <p>
+                Ansible automates server configuration, package
+                installation and infrastructure management over SSH.
+            </p>
+
+            <h3>Docker</h3>
+            <p>
+                Docker provides containerization for running the
+                application in an isolated and reproducible environment.
+            </p>
+
+            <h3>Nginx</h3>
+            <p>
+                Nginx will act as the web server and handle incoming
+                HTTP and HTTPS requests.
+            </p>
+        </section>
+
+        <section class="docs-section">
+            <h2>4. Technology Stack</h2>
+            <ul>
+                <li>Operating System: Rocky Linux 10</li>
+                <li>Cloud Provider: Hetzner</li>
+                <li>Automation: Ansible</li>
+                <li>Containerization: Docker</li>
+                <li>Web Server: Nginx</li>
+                <li>Version Control: Git</li>
+                <li>CI/CD: GitHub Actions (planned)</li>
+            </ul>
+        </section>
+
+        <section class="docs-section">
+            <h2>5. Deployment Workflow</h2>
+            <ol>
+                <li>Develop and update website files locally.</li>
+                <li>Manage server configuration with Ansible.</li>
+                <li>Build the application Docker image.</li>
+                <li>Deploy the application to the VPS.</li>
+                <li>Serve the website through Nginx.</li>
+                <li>Enable HTTPS using SSL certificates.</li>
+            </ol>
+        </section>
+
+    </main>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

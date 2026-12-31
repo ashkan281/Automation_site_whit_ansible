@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoring & Logs | Infrastructure Docs</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="architecture.html" class="sidebar-link active">
+            Monitoring & Logs
+    </a>
+
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../infrastructure.html">Infrastructure</a>
+        <a href="../resume.html">Resume</a>
+        <a href="../contact.html">Contact</a>
+    </nav>
+
+    <button id="theme-toggle">Theme</button>
+</header>
+
+<div class="docs-layout">
+
+    <aside class="docs-sidebar">
+        <h3>Infrastructure</h3>
+
+        <a href="../infrastructure.html" class="sidebar-link">Overview</a>
+        <a href="architecture.html" class="sidebar-link">System Architecture</a>
+        <a href="security.html" class="sidebar-link">Security Hardening</a>
+        <a href="ansible.html" class="sidebar-link">Ansible Automation</a>
+        <a href="docker.html" class="sidebar-link">Docker & Compose</a>
+        <a href="nginx.html" class="sidebar-link">Nginx Configuration</a>
+        <a href="ssl.html" class="sidebar-link">SSL / TLS</a>
+        <a href="deployment.html" class="sidebar-link">Deployment Guide</a>
+        <a href="monitoring.html" class="sidebar-link active">Monitoring & Logs</a>
+    </aside>
+
+    <main class="docs-main">
+
+        <div class="breadcrumb">Infrastructure / Monitoring</div>
+
+        <h1>Monitoring & Logs</h1>
+
+        <p class="docs-intro">
+            This section documents how server resources, services,
+            containers, and application logs can be monitored.
+        </p>
+
+        <section class="docs-section">
+            <h2>1. Monitoring Overview</h2>
+
+            <p>
+                Monitoring helps identify service failures, resource
+                exhaustion, and application problems before they
+                cause extended downtime.
+            </p>
+
+            <ul>
+                <li>CPU and memory utilization</li>
+                <li>Disk usage and available storage</li>
+                <li>System service status</li>
+                <li>Docker container health</li>
+                <li>Application logs and errors</li>
+                <li>Network connectivity</li>
+            </ul>
+        </section>
+
+        <section class="docs-section">
+            <h2>2. System Resource Monitoring</h2>
+
+            <p>Useful commands for checking server resources:</p>
+
+            <pre><code># System uptime and load
+uptime
+
+# CPU and process information
+top
+
+# Memory usage
+free -h
+
+# Disk usage
+df -h
+
+# Directory size
+du -sh /var/log
+
+# Block devices
+lsblk</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>3. Service Monitoring</h2>
+
+            <p>
+                Systemd provides service management and status information.
+            </p>
+
+            <pre><code># Check Docker status
+sudo systemctl status docker
+
+# Check Nginx status
+sudo systemctl status nginx
+
+# List failed services
+systemctl --failed
+
+# List active services
+systemctl list-units --type=service --state=running</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>4. Docker Monitoring</h2>
+
+            <p>Docker provides commands to inspect containers and resource usage.</p>
+
+            <pre><code># List running containers
+docker ps
+
+# List all containers
+docker ps -a
+
+# Container resource usage
+docker stats
+
+# Inspect a container
+docker inspect container_name
+
+# View container logs
+docker logs container_name
+
+# Follow logs continuously
+docker logs -f container_name</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>5. System Logs</h2>
+
+            <p>
+                System logs can be inspected through journalctl.
+            </p>
+
+            <pre><code># View recent system logs
+sudo journalctl -n 100
+
+# Follow logs in real time
+sudo journalctl -f
+
+# Docker service logs
+sudo journalctl -u docker
+
+# Logs from the current boot
+sudo journalctl -b
+
+# Logs from the previous boot
+sudo journalctl -b -1</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>6. Network Monitoring</h2>
+
+            <pre><code># Show IP addresses
+ip addr
+
+# Show listening ports
+sudo ss -tulpn
+
+# Check DNS resolution
+getent hosts example.com
+
+# Test network connectivity
+ping -c 4 1.1.1.1
+
+# Test HTTP response
+curl -I http://localhost</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>7. Troubleshooting Workflow</h2>
+
+            <ol>
+                <li>Check whether the server is reachable.</li>
+                <li>Check CPU, memory, and disk usage.</li>
+                <li>Inspect failed system services.</li>
+                <li>Check Docker container status.</li>
+                <li>Inspect application and system logs.</li>
+                <li>Identify the root cause.</li>
+                <li>Apply a fix and verify recovery.</li>
+            </ol>
+        </section>
+
+        <section class="docs-section">
+            <h2>8. Future Monitoring Stack</h2>
+
+            <p>
+                A dedicated monitoring stack can be added as the
+                infrastructure grows.
+            </p>
+
+            <ul>
+                <li>Prometheus — Metrics collection</li>
+                <li>Grafana — Dashboards and visualization</li>
+                <li>Node Exporter — Linux server metrics</li>
+                <li>Alertmanager — Alert management</li>
+            </ul>
+
+            <p>
+                These tools are planned improvements and are not
+                currently deployed on the VPS.
+            </p>
+        </section>
+
+        <section class="docs-section">
+            <h2>9. Current Status</h2>
+
+            <ul>
+                <li>SSH access: Configured</li>
+                <li>Docker: Installed</li>
+                <li>System monitoring commands: Available</li>
+                <li>Nginx monitoring: Pending installation</li>
+                <li>Centralized monitoring stack: Planned</li>
+            </ul>
+        </section>
+
+    </main>
+</div>
+
+<script src="../js/main.js"></script>
+<script src="../js/docs.js"></script>
+
+</body>
+</html>

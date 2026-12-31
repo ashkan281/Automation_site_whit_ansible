@@ -1,0 +1,7 @@
+---
+- name: Configure SSL Certificate
+  hosts: webservers
+  become: true
+
+  roles:
+    - ssl

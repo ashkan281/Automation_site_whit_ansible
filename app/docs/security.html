@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Hardening | DevOps Portfolio</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="architecture.html" class="sidebar-link active">
+            Security Hardening
+    </a>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../infrastructure.html">Infrastructure</a>
+        <a href="../resume.html">Resume</a>
+    </nav>
+</header>
+
+<div class="docs-layout">
+
+    <aside class="docs-sidebar">
+        <h3>Infrastructure</h3>
+        <a href="../infrastructure.html" class="sidebar-link">Overview</a>
+        <a href="architecture.html" class="sidebar-link">System Architecture</a>
+        <a href="security.html" class="sidebar-link active">Security Hardening</a>
+        <a href="ansible.html" class="sidebar-link">Ansible Automation</a>
+        <a href="docker.html" class="sidebar-link">Docker & Compose</a>
+        <a href="nginx.html" class="sidebar-link">Nginx Configuration</a>
+        <a href="ssl.html" class="sidebar-link">SSL / TLS</a>
+        <a href="deployment.html" class="sidebar-link">Deployment</a>
+        <a href="monitoring.html" class="sidebar-link">Monitoring & Logs</a>
+    </aside>
+
+    <main class="docs-main">
+
+        <div class="breadcrumb">INFRASTRUCTURE / SECURITY</div>
+
+        <h1>Security Hardening</h1>
+
+        <p class="docs-intro">
+            This document describes the security configuration
+            and hardening practices applied to my Rocky Linux VPS.
+        </p>
+
+        <section class="docs-section">
+            <h2>1. Operating System</h2>
+            <p>
+                The server runs Rocky Linux 10 and is maintained
+                through regular system package updates.
+            </p>
+
+            <pre><code>sudo dnf update -y</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>2. Dedicated Deployment User</h2>
+            <p>
+                A dedicated user named deploy is used for Ansible
+                automation instead of performing routine remote
+                administration directly as root.
+            </p>
+
+            <pre><code>sudo useradd -m deploy
+sudo usermod -aG wheel deploy</code></pre>
+
+            <p>
+                The deploy user has sudo privileges configured
+                through a separate sudoers file.
+            </p>
+
+            <pre><code>sudo visudo -f /etc/sudoers.d/deploy</code></pre>
+
+            <pre><code>deploy ALL=(ALL) NOPASSWD: ALL</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>3. SSH Key Authentication</h2>
+            <p>
+                SSH key authentication is configured for secure
+                remote access. The public key is installed in
+                the deploy user's authorized_keys file.
+            </p>
+
+            <pre><code>~/.ssh/authorized_keys</code></pre>
+
+            <p>
+                Ansible connects to the server through SSH
+                using the deploy account.
+            </p>
+        </section>
+
+        <section class="docs-section">
+            <h2>4. Firewall</h2>
+            <p>
+                Firewall configuration is an important part of
+                server hardening. Only required network services
+                should be accessible from outside.
+            </p>
+
+            <p>
+                The firewall configuration and validation
+                will be documented after implementation.
+            </p>
+        </section>
+
+        <section class="docs-section">
+            <h2>5. Docker Security</h2>
+            <p>
+                Docker is installed on the server and the deploy
+                user has been added to the docker group.
+            </p>
+
+            <p>
+                Membership in the docker group provides highly
+                privileged access and should only be granted
+                to trusted users.
+            </p>
+
+            <pre><code>sudo usermod -aG docker deploy</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <h2>6. Security Checklist</h2>
+
+            <ul>
+                <li>Rocky Linux system updates</li>
+                <li>Dedicated deploy user</li>
+                <li>SSH key authentication</li>
+                <li>Restricted administrative access</li>
+                <li>Firewall configuration (pending)</li>
+                <li>SSH root login review (pending)</li>
+                <li>Docker access review</li>
+            </ul>
+        </section>
+
+    </main>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

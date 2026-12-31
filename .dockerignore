@@ -1,0 +1,9 @@
+.git
+.github
+.vagrant
+.vscode
+*.log
+ansible.cfg
+inventory/
+playbooks/
+roles/
